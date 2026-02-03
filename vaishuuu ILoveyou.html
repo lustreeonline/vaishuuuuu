@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Vaishali ❤️</title>
+
+  <style>
+    * { box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #ff9aa2, #ff4d6d, #2b1055);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+      transition: 1s;
+    }
+
+    /* 🌑 Dark heartbreak mode */
+    body.dark-mode {
+      background: radial-gradient(circle at top, #000, #111, #000);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.35);
+      z-index: 0;
+      transition: 1s;
+    }
+
+    body.dark-mode .overlay {
+      background: rgba(0,0,0,0.7);
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 22px 20px;
+      max-width: 460px;
+      width: 95%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      animation: cinematicIn 1.2s ease;
+      transition: 0.8s;
+    }
+
+    body.dark-mode .card {
+      background: rgba(0,0,0,0.4);
+      box-shadow: 0 20px 60px rgba(255,0,0,0.25);
+    }
+
+    /* ✨ Glowing name effect */
+    .glow-name {
+      color: #fff;
+      text-shadow: 0 0 8px #ff4d6d, 0 0 16px #ff2e63, 0 0 32px #ff85a1;
+      animation: glowPulse 2s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 6px #ff4d6d, 0 0 12px #ff2e63; }
+      to { text-shadow: 0 0 12px #ff85a1, 0 0 28px #ff2e63; }
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      line-height: 1.6;
+      min-height: 70px;
+    }
+
+    #dialogue {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 6px;
+      transition: 0.5s;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 14px 28px;
+      border-radius: 30px;
+      border: none;
+      background: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    button:hover { transform: scale(1.05); }
+
+    /* ❤️ Heartbeat YES button */
+    #yesBtn.heartbeat {
+      animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      color: #b3003b;
+      margin-right: 8px;
+    }
+
+    #noBtn {
+      background: white;
+      color: #333;
+      position: relative;
+    }
+
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      top: 0; left: 0;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: float 7s linear infinite;
+    }
+
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+      animation: explode 1s ease-out forwards;
+    }
+
+    /* 💍 Proposal Ring */
+    .ring-box {
+      position: fixed;
+      inset: 0;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.7);
+      z-index: 10;
+    }
+
+    .ring {
+      font-size: 90px;
+      animation: ringPop 1.5s ease forwards;
+    }
+
+    .ring-text {
+      margin-top: 15px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      animation: fadeInText 2s ease forwards;
+    }
+
+    /* 😭 Crying rain */
+    .tear {
+      position: absolute;
+      color: rgba(173,216,230,0.8);
+      font-size: 18px;
+      animation: tearFall 2.5s linear infinite;
+    }
+
+    @keyframes cinematicIn {
+      from { opacity: 0; transform: scale(0.85) translateY(40px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes float {
+      from { transform: translateY(110vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @keyframes explode {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(6); opacity: 0; }
+    }
+
+    @keyframes ringPop {
+      0% { transform: scale(0); opacity: 0; }
+      60% { transform: scale(1.4); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes tearFall {
+      from { transform: translateY(-10vh); opacity: 1; }
+      to { transform: translateY(110vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+  <div class="hearts" id="hearts"></div>
+
+  <audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9fdf6cfa50.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 💍 Proposal Ring Screen -->
+  <div class="ring-box" id="ringBox">
+    <div>
+      <div class="ring">💍</div>
+      <div class="ring-text">Vaishali, will you be mine forever? ❤️</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>For <span class="glow-name">Vaishali</span> 💖</h1>
+    <p id="text"></p>
+    <div id="dialogue"></div>
+
+    <div id="buttons">
+      <button id="nextBtn">Next ➡️</button>
+      <button id="yesBtn" style="display:none;">Yes ❤️</button>
+      <button id="noBtn" style="display:none;">No 💔</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = [
+      "Vaishali… from the moment you came into my life, everything started feeling brighter ✨",
+      "Every smile of yours is my favorite scene, every silence of yours is my biggest fear 💔",
+      "I never meant to hurt you… but I know I made mistakes…",
+      "I am truly sorry for all the wrong things I did, Vaishali 😔",
+      "You are not just important to me… you are my happiness, my peace, my forever 💖",
+      "Vaishali, will you forgive me and start a new beautiful story with me? 🥺❤️"
+    ];
+
+    const dialogues = [
+      "(A love story begins…)",
+      "(The hero realizes his mistake…)",
+      "(His heart speaks louder than his ego…)",
+      "(A confession from the soul…)",
+      "(Hope rises again…)",
+      "(I want to ask something…)"
+    ];
+
+    let index = 0;
+    const textEl = document.getElementById("text");
+    const dialogueEl = document.getElementById("dialogue");
+    const btn = document.getElementById("nextBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const bgm = document.getElementById("bgm");
+    const ringBox = document.getElementById("ringBox");
+
+    document.body.addEventListener("click", () => {
+      bgm.play().catch(()=>{});
+    }, { once: true });
+
+    function typeText(text) {
+      let i = 0;
+      textEl.innerHTML = "";
+      const interval = setInterval(() => {
+        textEl.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(interval);
+      }, 35);
+    }
+
+    function showMessage() {
+      typeText(messages[index]);
+      dialogueEl.innerText = dialogues[index];
+      btn.innerText = index === messages.length - 1 ? "Reveal ❤️" : "Next ➡️";
+    }
+
+    btn.addEventListener("click", () => {
+      if (index < messages.length - 1) {
+        index++;
+        showMessage();
+      } else {
+        btn.style.display = "none";
+        yesBtn.style.display = "inline-block";
+        noBtn.style.display = "inline-block";
+        yesBtn.classList.add("heartbeat"); // ❤️ heartbeat animation
+      }
+    });
+
+    // 💍 YES button → proposal + fireworks + WhatsApp
+    yesBtn.addEventListener("click", () => {
+      ringBox.style.display = "flex";
+      for (let i = 0; i < 40; i++) createFirework();
+
+      const phoneNumber = "9906969026"; // 
+      const message = encodeURIComponent(" YES ❤️💍");
+      setTimeout(() => {
+        window.location.href = `https://wa.me/${phoneNumber}?text=${message}`;
+      }, 2500);
+    });
+
+    // 😈 NO button runs away + dialogue
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - 140);
+      const y = Math.random() * (window.innerHeight - 80);
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      dialogueEl.innerText = "Vaishali please 😭…";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    // 😭 Dark heartbreak + crying effect
+    noBtn.addEventListener("click", () => {
+      document.body.classList.add("dark-mode");
+      startCrying();
+      dialogueEl.innerText = "My heart is breaking… 💔";
+      setTimeout(() => {
+        document.body.innerHTML = "<h1 style='color:red;text-align:center;margin-top:40vh;'>My heart is crying for you, Vaishali 💔😭</h1>";
+      }, 2200);
+    });
+
+    showMessage();
+
+    // Floating hearts ❤️
+    const heartsContainer = document.getElementById("hearts");
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 300);
+
+    // Fireworks 🎆
+    function createFirework() {
+      const fw = document.createElement("div");
+      fw.className = "firework";
+      fw.style.left = Math.random() * 100 + "vw";
+      fw.style.top = Math.random() * 100 + "vh";
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1000);
+    }
+
+    // 😭 Crying rain effect
+    function startCrying() {
+      const cryInterval = setInterval(() => {
+        const tear = document.createElement("div");
+        tear.className = "tear";
+        tear.innerText = "💧";
+        tear.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(tear);
+        setTimeout(() => tear.remove(), 3000);
+      }, 120);
+
+      setTimeout(() => clearInterval(cryInterval), 2200);
+    }
+  </script>
+</body>
+</html>
